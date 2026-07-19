@@ -1,0 +1,332 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+.sidebar{
+
+    width:260px;
+    height:100vh;
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    background:rgba(15,23,42,.95);
+    backdrop-filter:blur(18px);
+
+    border-right:1px solid rgba(255,255,255,.08);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    padding:25px 18px;
+
+    box-shadow:5px 0 25px rgba(0,0,0,.3);
+
+    z-index:1000;
+
+}
+
+/* Logo */
+
+.sidebar-logo{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:#60a5fa;
+
+    font-size:26px;
+    font-weight:700;
+
+    margin-bottom:45px;
+
+}
+
+.sidebar-logo svg{
+
+    font-size:32px;
+
+}
+
+.sidebar-logo span{
+
+    color:#ffffff;
+
+}
+
+/* Menu */
+
+.sidebar-menu{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    flex:1;
+
+}
+
+/* Link */
+
+.sidebar-link{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    text-decoration:none;
+
+    color:#cbd5e1;
+
+    padding:15px 18px;
+
+    border-radius:14px;
+
+    transition:.35s ease;
+
+    font-size:16px;
+    font-weight:500;
+
+}
+
+/* Icon */
+
+.sidebar-link svg{
+
+    font-size:20px;
+
+}
+
+/* Hover */
+
+.sidebar-link:hover{
+
+    background:rgba(255,255,255,.08);
+
+    color:#ffffff;
+
+    transform:translateX(6px);
+
+}
+
+/* Active */
+
+.sidebar-link.active{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    box-shadow:
+    0 8px 20px rgba(37,99,235,.35);
+
+}
+
+/* Footer */
+
+.sidebar-footer{
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+    padding-top:20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+/* Scrollbar */
+
+.sidebar::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+    background:#3b82f6;
+    border-radius:10px;
+
+}
+
+/* ========================= */
+/* Tablet */
+/* ========================= */
+
+@media(max-width:992px){
+
+.sidebar{
+
+    width:220px;
+
+}
+
+.sidebar-logo{
+
+    font-size:22px;
+
+}
+
+.sidebar-link{
+
+    padding:13px 16px;
+
+}
+
+}
+
+/* ========================= */
+/* Mobile */
+/* ========================= */
+
+@media(max-width:768px){
+
+.sidebar{
+
+    width:100%;
+    height:70px;
+
+    bottom:0;
+    top:auto;
+    left:0;
+
+    flex-direction:row;
+
+    align-items:center;
+    justify-content:space-around;
+
+    padding:8px 15px;
+
+    border-right:none;
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+/* Hide Logo */
+
+.sidebar-logo{
+
+    display:none;
+
+}
+
+/* Menu */
+
+.sidebar-menu{
+
+    flex-direction:row;
+
+    justify-content:space-around;
+
+    width:100%;
+
+    gap:0;
+
+}
+
+/* Link */
+
+.sidebar-link{
+
+    flex-direction:column;
+
+    gap:5px;
+
+    padding:8px;
+
+    font-size:12px;
+
+    border-radius:12px;
+
+    min-width:65px;
+
+}
+
+/* Icon */
+
+.sidebar-link svg{
+
+    font-size:22px;
+
+}
+
+/* Remove hover shift */
+
+.sidebar-link:hover{
+
+    transform:none;
+
+}
+
+/* Footer Hidden */
+
+.sidebar-footer{
+
+    display:none;
+
+}
+
+}
+
+/* ========================= */
+/* Small Phones */
+/* ========================= */
+
+@media(max-width:480px){
+
+.sidebar{
+
+    height:65px;
+
+}
+
+.sidebar-link{
+
+    font-size:11px;
+
+}
+
+.sidebar-link svg{
+
+    font-size:20px;
+
+}
+
+}
+
+.main-content{
+    margin-left:260px;
+    padding:30px;
+    min-height:100vh;
+    background:#0f172a;
+}
+
+@media(max-width:992px){
+.main-content{
+    margin-left:220px;
+}
+}
+
+@media(max-width:768px){
+.main-content{
+    margin-left:0;
+    margin-bottom:75px;
+    padding:20px;
+}
+}

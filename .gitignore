@@ -1,0 +1,21 @@
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Build folders
+frontend/dist/
+frontend/build/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
