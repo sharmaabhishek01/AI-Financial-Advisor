@@ -1,7 +1,8 @@
+
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
-import "./Login.css";
+import "./Register.css";
 
 function Register() {
 
@@ -13,34 +14,60 @@ function Register() {
 
   const registerUser = async () => {
 
+    // Basic validation
+    if (
+      !username.trim() ||
+      !email.trim() ||
+      !password.trim()
+    ) {
+      alert("Please fill all fields.");
+      return;
+    }
+
     try {
 
       const response = await axios.post(
         "http://127.0.0.1:8000/register",
         {
-          username,
-          email,
+          username: username.trim(),
+          email: email.trim(),
           password
         }
       );
 
-      alert(response.data.message);
+      // Check backend response
+      if (
+        response.data.message ===
+        "Username already exists"
+      ) {
+        alert("Username already exists.");
+        return;
+      }
 
+      alert(
+        response.data.message ||
+        "Registration Successful"
+      );
+
+      // Go to login page
       navigate("/login");
 
     } catch (error) {
 
-      alert("Registration Failed");
+      console.log("Registration Error:", error);
 
-      console.log(error);
-
+      alert(
+        error.response?.data?.detail ||
+        "Registration Failed. Please try again."
+      );
     }
   };
 
   return (
     <div className="login-container">
 
-      {/* Left Side */}
+      {/* ================= LEFT SECTION ================= */}
+
       <div className="left-section">
 
         <div className="left-content">
@@ -50,45 +77,90 @@ function Register() {
           </h1>
 
           <p>
-            Create your account and unlock powerful AI tools
-            for stock analysis, portfolio management,
-            market predictions, and financial planning.
+            Create your account and unlock powerful
+            AI tools for stock analysis, portfolio
+            management, market predictions, and
+            financial planning.
           </p>
 
           <ul className="feature-list">
-            <li>📈 Real-Time Stock Analysis</li>
-            <li>💼 AI Portfolio Recommendations</li>
-            <li>🤖 Financial AI Assistant</li>
-            <li>📰 Personalized Market News</li>
-            <li>🔒 Secure User Authentication</li>
+
+            <li>
+              📈 Real-Time Stock Analysis
+            </li>
+
+            <li>
+              💼 AI Portfolio Recommendations
+            </li>
+
+            <li>
+              🤖 Financial AI Assistant
+            </li>
+
+            <li>
+              📰 Personalized Market News
+            </li>
+
+            <li>
+              🔒 Secure User Authentication
+            </li>
+
           </ul>
 
-          <img
-            src="/finance.png"
-            alt="Finance"
-            className="finance-image"
-          />
+          <div className="quote-box">
+
+            <span className="quote-icon">
+              “
+            </span>
+
+            <div>
+
+              <p>
+                The best investment you can
+                make is in yourself.
+              </p>
+
+              <span>
+                — Warren Buffett
+              </span>
+
+            </div>
+
+          </div>
 
         </div>
 
       </div>
 
-      {/* Right Side */}
+
+      {/* ================= RIGHT SECTION ================= */}
+
       <div className="right-section">
 
         <div className="login-card">
+
+          {/* Logo */}
 
           <div className="login-logo">
             🚀
           </div>
 
+
+          {/* Title */}
+
           <h2 className="login-title">
             Create Account
           </h2>
 
+
+          {/* Subtitle */}
+
           <p className="login-subtitle">
             Join AI Financial Advisor Today
           </p>
+
+
+          {/* Username */}
 
           <input
             className="login-input"
@@ -100,6 +172,9 @@ function Register() {
             }
           />
 
+
+          {/* Email */}
+
           <input
             className="login-input"
             type="email"
@@ -109,6 +184,9 @@ function Register() {
               setEmail(e.target.value)
             }
           />
+
+
+          {/* Password */}
 
           <input
             className="login-input"
@@ -120,6 +198,9 @@ function Register() {
             }
           />
 
+
+          {/* Register Button */}
+
           <button
             className="login-btn"
             onClick={registerUser}
@@ -127,11 +208,17 @@ function Register() {
             Create Account
           </button>
 
+
+          {/* Login Link */}
+
           <p className="register-text">
+
             Already have an account?
+
             <Link to="/login">
               {" "}Login
             </Link>
+
           </p>
 
         </div>

@@ -19,3 +19,25 @@ frontend/build/
 
 # OS files
 .DS_Store
+
+venv/
+node_modules/
+__pycache__/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

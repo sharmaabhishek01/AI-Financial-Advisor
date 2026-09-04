@@ -92,7 +92,7 @@ function Portfolio() {
 
       <div className="portfolio-header">
 
-        <h1>💼 Portfolio Analyzer</h1>
+        <h1>𖠩 Portfolio Analyzer</h1>
 
         <p>
           Analyze your investments using AI.
@@ -147,7 +147,7 @@ function Portfolio() {
                     className="remove-btn"
                     onClick={() => removeHolding(index)}
                   >
-                    ❌
+                    Х
                   </button>
 
                 )

@@ -1,115 +1,603 @@
-.stock-container{
-    padding:25px;
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.stock-container {
+    min-height: 100vh;
+
+    padding: 40px 7%;
+
+    background: #0f172a;
+
+    color: #0f172a;
+
+    box-sizing: border-box;
 }
 
-.stock-header{
-    margin-bottom:25px;
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.stock-header {
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    color: white;
 }
 
-.stock-header h1{
-    font-size:32px;
-    color:#ffffff;
-    margin-bottom:8px;
+.stock-header h1 {
+    margin: 0;
+
+    font-size: 38px;
+
+    font-weight: 700;
 }
 
-.stock-header p{
-    color:#64748b;
+.stock-header p {
+    margin-top: 10px;
+
+    color: #94a3b8;
+
+    font-size: 16px;
 }
 
-.search-box{
-    display:flex;
-    gap:12px;
-    margin-bottom:30px;
+
+/* =====================================================
+   SEARCH BOX
+===================================================== */
+
+.search-box {
+    width: 100%;
+
+    max-width: 750px;
+
+    margin: 0 auto 40px;
+
+    display: flex;
+
+    gap: 12px;
 }
 
-.search-box input{
-    flex:1;
-    padding:14px;
-    border:1px solid #cbd5e1;
-    border-radius:12px;
-    outline:none;
-    font-size:15px;
+.search-box input {
+    flex: 1;
+
+    padding: 16px 20px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #0f172a;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
 }
 
-.search-box input:focus{
-    border-color:#2563eb;
+.search-box input::placeholder {
+    color: #94a3b8;
 }
 
-.search-box button{
-    padding:14px 25px;
-    border:none;
-    border-radius:12px;
-    cursor:pointer;
-    background:linear-gradient(
-        135deg,
-        #2563eb,
-        #7c3aed
-    );
-    color:white;
-    font-weight:600;
+.search-box button {
+    padding: 0 30px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
 }
 
-.stock-grid{
-    display:grid;
-    grid-template-columns:
-      repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
+.search-box button:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-1px);
 }
 
-.stock-card{
-    background:white;
-    padding:25px;
-    border-radius:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+.search-box button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
 }
 
-.stock-card h3{
-    color:#64748b;
-    margin-bottom:10px;
+
+/* =====================================================
+   MAIN STOCK RESULT BOX
+===================================================== */
+
+.stock-result-box {
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 35px 40px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-.stock-card p{
-    color:#0f172a;
-    font-size:22px;
-    font-weight:700;
+
+/* =====================================================
+   RESULT HEADER
+===================================================== */
+
+.result-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
 }
 
-.empty-stock{
-    background:white;
-    padding:40px;
-    text-align:center;
-    border-radius:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+.company-section h2 {
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 30px;
+
+    font-weight: 700;
 }
 
-.empty-stock h3{
-    margin-bottom:10px;
-    color:#334155;
+.company-section span {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #64748b;
+
+    font-size: 14px;
 }
 
-.empty-stock p{
-    color:#94a3b8;
+
+/* =====================================================
+   RECOMMENDATION
+===================================================== */
+
+.recommendation {
+    padding: 10px 25px;
+
+    border-radius: 30px;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
 }
 
-@media(max-width:768px){
 
-    .stock-container{
-        padding:15px;
+/* BUY */
+
+.recommendation.buy {
+    background: #dcfce7;
+
+    color: #16a34a;
+}
+
+
+/* SELL */
+
+.recommendation.sell {
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+
+/* HOLD */
+
+.recommendation.hold {
+    background: #fef3c7;
+
+    color: #d97706;
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.result-divider {
+    width: 100%;
+
+    height: 1px;
+
+    background: #e2e8f0;
+
+    margin: 28px 0;
+}
+
+
+/* =====================================================
+   STOCK INFORMATION GRID
+===================================================== */
+
+.stock-info-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    column-gap: 40px;
+
+    row-gap: 0;
+}
+
+
+/* =====================================================
+   INFORMATION ITEM
+===================================================== */
+
+.info-item {
+    min-height: 70px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 18px 5px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.info-label {
+    color: #64748b;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   VALUE
+===================================================== */
+
+.info-value {
+    color: #0f172a;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    word-break: break-word;
+}
+
+
+/* =====================================================
+   PREDICTED PRICE
+===================================================== */
+
+.info-item.highlight {
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    padding-left: 15px;
+
+    padding-right: 15px;
+}
+
+.info-item.highlight .info-value {
+    color: #2563eb;
+
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   EXPECTED CHANGE
+===================================================== */
+
+.change-value {
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+.change-value.positive {
+    color: #16a34a;
+}
+
+.change-value.negative {
+    color: #dc2626;
+}
+
+
+/* =====================================================
+   INDUSTRY
+===================================================== */
+
+.industry-value {
+    max-width: 250px;
+}
+
+
+/* =====================================================
+   ANALYSIS SUMMARY
+===================================================== */
+
+.analysis-summary {
+    margin-top: 30px;
+
+    padding: 22px 25px;
+
+    background: #f8fafc;
+
+    border-radius: 14px;
+
+    border-left: 4px solid #2563eb;
+}
+
+.summary-title {
+    color: #0f172a;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.analysis-summary p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.analysis-summary strong {
+    color: #0f172a;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-stock {
+    width: 100%;
+
+    max-width: 900px;
+
+    margin: 40px auto;
+
+    padding: 70px 30px;
+
+    text-align: center;
+
+    background: white;
+
+    border-radius: 24px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.empty-icon {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+.empty-stock h2 {
+    margin: 10px 0;
+
+    color: #0f172a;
+
+    font-size: 28px;
+}
+
+.empty-stock p {
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .stock-container {
+        padding: 35px 30px;
     }
 
-    .search-box{
-        flex-direction:column;
+    .stock-result-box {
+        padding: 30px;
     }
 
-    .search-box button{
-        width:100%;
+    .stock-info-grid {
+        column-gap: 25px;
     }
 
-    .stock-header h1{
-        font-size:24px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .stock-container {
+        padding: 30px 18px;
     }
 
-    .stock-card p{
-        font-size:18px;
+    .stock-header h1 {
+        font-size: 30px;
     }
+
+    .stock-header p {
+        font-size: 14px;
+    }
+
+
+    /* SEARCH */
+
+    .search-box {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .search-box button {
+        width: 100%;
+
+        padding: 15px;
+    }
+
+
+    /* RESULT BOX */
+
+    .stock-result-box {
+        padding: 25px 20px;
+
+        border-radius: 18px;
+    }
+
+
+    /* HEADER */
+
+    .result-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .company-section h2 {
+        font-size: 25px;
+    }
+
+
+    /* RECOMMENDATION */
+
+    .recommendation {
+        font-size: 16px;
+
+        padding: 8px 20px;
+    }
+
+
+    /* GRID */
+
+    .stock-info-grid {
+        grid-template-columns: 1fr;
+
+        column-gap: 0;
+    }
+
+
+    /* INFO */
+
+    .info-item {
+        margin: 0;
+
+        padding: 18px 5px;
+    }
+
+    .info-label {
+        font-size: 14px;
+    }
+
+    .info-value {
+        font-size: 16px;
+    }
+
+
+    /* SUMMARY */
+
+    .analysis-summary {
+        padding: 18px;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media (max-width: 450px) {
+
+    .stock-container {
+        padding: 25px 12px;
+    }
+
+    .stock-result-box {
+        padding: 20px 15px;
+    }
+
+    .info-item {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 6px;
+    }
+
+    .info-value {
+        text-align: left;
+    }
+
+    .industry-value {
+        max-width: 100%;
+    }
+
 }
