@@ -16,7 +16,7 @@ body{
 
 .news-container{
 
-    min-height:100vh;
+    min-height:calc(100vh - var(--nav-h));
     padding:40px 20px;
 
     background:
@@ -29,6 +29,8 @@ body{
     align-items:center;
 
 }
+
+@scope (.news-container) {
 
 /* Header */
 
@@ -413,6 +415,8 @@ body{
 .empty-state h3{
 
     font-size:22px;
+
+}
 
 }
 

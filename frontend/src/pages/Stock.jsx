@@ -7,6 +7,18 @@ function Stock() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // Format a number in the stock's own currency (₹, $, £ ...)
+  const money = (value) => {
+    if (value == null) return "N/A";
+    // London stocks are quoted in pence (GBp), not pounds
+    if (data?.currency === "GBp") return `${value.toLocaleString("en-IN")} GBp`;
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: data?.currency || "USD",
+      maximumFractionDigits: 2,
+    }).format(value);
+  };
+
   const getStock = async () => {
     if (!symbol.trim()) {
       alert("Please enter a stock symbol.");
@@ -25,7 +37,7 @@ function Stock() {
       setData(response.data);
     } catch (error) {
       console.log(error);
-      alert("Unable to fetch stock details.");
+      alert(error.response?.data?.detail || "Unable to fetch stock details.");
       setData(null);
     } finally {
       setLoading(false);
@@ -123,14 +135,11 @@ function Stock() {
             <div className="info-item">
 
               <span className="info-label">
-                ₹ Current Price
+                Current Price
               </span>
 
               <span className="info-value">
-                ₹{" "}
-                {data.current_price != null
-                  ? data.current_price.toLocaleString("en-IN")
-                  : "N/A"}
+                {money(data.current_price)}
               </span>
 
             </div>
@@ -145,10 +154,7 @@ function Stock() {
               </span>
 
               <span className="info-value">
-                ₹{" "}
-                {data.predicted_price != null
-                  ? data.predicted_price.toLocaleString("en-IN")
-                  : "N/A"}
+                {money(data.predicted_price)}
               </span>
 
             </div>
@@ -233,11 +239,7 @@ function Stock() {
 
               <span className="info-value">
 
-                {data.market_cap != null
-                  ? `₹ ${data.market_cap.toLocaleString(
-                    "en-IN"
-                  )}`
-                  : "N/A"}
+                {money(data.market_cap)}
 
               </span>
 
@@ -280,25 +282,11 @@ function Stock() {
               </strong>{" "}
               has a predicted price of{" "}
 
-              <strong>
-                ₹{" "}
-                {data.predicted_price != null
-                  ? data.predicted_price.toLocaleString(
-                    "en-IN"
-                  )
-                  : "N/A"}
-              </strong>
+              <strong>{money(data.predicted_price)}</strong>
 
               {" "}compared to the current price of{" "}
 
-              <strong>
-                ₹{" "}
-                {data.current_price != null
-                  ? data.current_price.toLocaleString(
-                    "en-IN"
-                  )
-                  : "N/A"}
-              </strong>
+              <strong>{money(data.current_price)}</strong>
 
               . The model currently recommends{" "}
 

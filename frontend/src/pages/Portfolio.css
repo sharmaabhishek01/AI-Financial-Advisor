@@ -18,6 +18,8 @@
     gap:25px;
 }
 
+@scope (.portfolio-container) {
+
 /* ===========================================
    Header
 =========================================== */
@@ -44,7 +46,7 @@
 
 .portfolio-form{
 
-    background:#818181;
+    background:#ffffff;
 
     border-radius:18px;
 
@@ -186,6 +188,8 @@
 
 .analyze-btn{
 
+    align-self:center;
+
     width:320px;
 
     max-width:100%;
@@ -276,7 +280,9 @@
 
 .ai-review-card{
 
-    background:rgb(65, 63, 63);
+    background:#ffffff;
+
+    color:#334155;
 
     border-radius:18px;
 
@@ -596,6 +602,8 @@ font-size:15px;
 .stat-card p{
 
 font-size:22px;
+
+}
 
 }
 

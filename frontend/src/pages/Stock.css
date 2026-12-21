@@ -3,7 +3,7 @@
 ===================================================== */
 
 .stock-container {
-    min-height: 100vh;
+    min-height: calc(100vh - var(--nav-h));
 
     padding: 40px 7%;
 

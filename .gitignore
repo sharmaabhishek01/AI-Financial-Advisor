@@ -10,6 +10,9 @@ frontend/node_modules/
 .env
 .env.local
 
+# Old files kept for reference (contain old hardcoded passwords)
+_old/
+
 # Build folders
 frontend/dist/
 frontend/build/

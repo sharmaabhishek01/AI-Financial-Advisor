@@ -76,7 +76,7 @@ function Portfolio() {
 
       console.log(error);
 
-      alert("Unable to analyze portfolio.");
+      alert(error.response?.data?.detail || "Unable to analyze portfolio.");
 
     } finally {
 
@@ -170,7 +170,7 @@ function Portfolio() {
       </div>
 
       <button
-        className="analyze-btn-container"
+        className="analyze-btn"
         onClick={analyzePortfolio}
         disabled={loading}
       >

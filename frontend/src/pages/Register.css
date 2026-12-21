@@ -44,6 +44,9 @@ body {
 }
 
 
+/* Keep these styles from leaking into the Login page */
+@scope (.login-container) {
+
 /* =========================================
    LEFT SECTION
 ========================================= */
@@ -754,5 +757,7 @@ body {
     .login-btn {
         height: 48px;
     }
+
+}
 
 }

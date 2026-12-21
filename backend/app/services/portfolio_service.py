@@ -1,14 +1,6 @@
-import os
 import yfinance as yf
-from dotenv import load_dotenv
-from langchain_groq import ChatGroq
 
-load_dotenv()
-
-llm = ChatGroq(
-    groq_api_key=os.getenv("GROQ_API_KEY"),
-    model_name="openai/gpt-oss-20b"
-)
+from app.config import get_llm
 
 
 def analyze_portfolio(portfolio):
@@ -120,6 +112,6 @@ Do NOT escape tables.
 Do NOT output JSON.
 """
 
-    response = llm.invoke(prompt)
+    response = get_llm().invoke(prompt)
 
     return response.content

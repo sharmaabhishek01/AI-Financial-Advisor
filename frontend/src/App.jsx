@@ -1,7 +1,6 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Chat from "./pages/Chat";
@@ -18,23 +17,16 @@ function DashboardLayout() {
     <>
       <Navbar />
 
-      <div className="app">
-
-        <Sidebar />
-
-        <div className="main-content">
-
-          <Routes>
-            <Route path="/" element={<Chat />} />
-            <Route path="/chat" element={<Chat />} />
-            <Route path="/stock" element={<Stock />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/news" element={<News />} />
-          </Routes>
-
-        </div>
-
-      </div>
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Navigate to="/chat" replace />} />
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/stock" element={<Stock />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/news" element={<News />} />
+          <Route path="*" element={<Navigate to="/chat" replace />} />
+        </Routes>
+      </main>
     </>
   );
 }

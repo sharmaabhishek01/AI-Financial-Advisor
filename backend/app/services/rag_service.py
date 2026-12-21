@@ -1,28 +1,16 @@
-import os
 import re
 
-from dotenv import load_dotenv
-
-from langchain_groq import ChatGroq
+from app.config import EMBEDDING_MODEL, VECTORSTORE_DIR, get_llm
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
 
-load_dotenv()
-
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
 
 db = FAISS.load_local(
-    "../vectorstore",
+    str(VECTORSTORE_DIR),
     embeddings,
     allow_dangerous_deserialization=True
-)
-
-llm = ChatGroq(
-    groq_api_key=os.getenv("GROQ_API_KEY"),
-    model_name="openai/gpt-oss-20b"
 )
 
 FINANCE_KEYWORDS = [
@@ -104,7 +92,8 @@ def is_finance_question(query):
 
     for keyword in FINANCE_KEYWORDS:
 
-        if keyword in query_lower:
+        # Whole words only, so "sip" does not match "gossip"
+        if re.search(rf"\b{re.escape(keyword)}s?\b", query_lower):
             return True
 
     return False
@@ -205,7 +194,7 @@ User Question:
 Give a helpful financial answer.
 """
 
-        response = llm.invoke(prompt)
+        response = get_llm().invoke(prompt)
 
         return response.content
 
@@ -242,6 +231,6 @@ User Question:
 Provide a professional financial answer.
 """
 
-    response = llm.invoke(prompt)
+    response = get_llm().invoke(prompt)
 
     return response.content
