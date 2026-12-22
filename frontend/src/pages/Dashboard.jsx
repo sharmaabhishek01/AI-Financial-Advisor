@@ -34,8 +34,8 @@ function Dashboard() {
     <div className="dash">
       <div className="dash-inner">
         <header className="dash-hero">
-          <h1>AI Finance Advisor</h1>
-          <p>Market data, AI insights and portfolio guidance in one place.</p>
+          <h1>Welcome to Stoxup</h1>
+          <p>Your AI finance advisor: market data, insights and portfolio guidance in one place.</p>
         </header>
 
         <section>

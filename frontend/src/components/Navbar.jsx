@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { FaBars, FaChartLine, FaComments, FaHome, FaNewspaper, FaRobot, FaTimes, FaWallet } from "react-icons/fa";
+import { FaBars, FaChartLine, FaComments, FaHome, FaNewspaper, FaTimes, FaWallet } from "react-icons/fa";
 import "./Navbar.css";
 
 const links = [
@@ -24,8 +24,7 @@ function Navbar() {
   return (
     <header className="topnav">
       <NavLink to="/" className="topnav-brand" onClick={() => setOpen(false)}>
-        <FaRobot />
-        <span>AI Finance Advisor</span>
+        <img src="/stoxup-logo.png" alt="Stoxup" />
       </NavLink>
 
       <button

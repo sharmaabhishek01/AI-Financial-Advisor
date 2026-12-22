@@ -1,6 +1,6 @@
-# AI Finance Advisor
+# Stoxup
 
-An AI-powered finance assistant: a market dashboard, a chat advisor (answers from your PDFs plus an LLM),
+Stoxup is an AI finance advisor: a market dashboard, a chat advisor (answers from your PDFs plus an LLM),
 next-day stock estimates with an AI report, portfolio review and a financial news summary.
 
 The stock prediction is a small statistical model for learning purposes. Nothing here is financial advice.

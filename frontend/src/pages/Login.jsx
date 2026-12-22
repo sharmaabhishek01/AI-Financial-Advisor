@@ -3,6 +3,7 @@ import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
+import SketchIcon from "../components/SketchIcon";
 
 function Login() {
 
@@ -15,19 +16,27 @@ function Login() {
     () => !!localStorage.getItem("rememberedUsername")
   );
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   const navigate = useNavigate();
 
-  const loginUser = async () => {
+  const loginUser = async (event) => {
+
+    event?.preventDefault();
+
+    if (loading) return;
 
     if (!username.trim() || !password.trim()) {
-      alert("Please enter username and password.");
+      setError("Please enter your username and password.");
       return;
     }
 
     try {
 
       setLoading(true);
+      setError("");
+      setNotice("");
 
       const response = await axios.post(
         "http://127.0.0.1:8000/login",
@@ -39,7 +48,7 @@ function Login() {
 
       if (!response.data.access_token) {
 
-        alert(
+        setError(
           response.data.message ||
           "Invalid username or password."
         );
@@ -75,15 +84,15 @@ function Login() {
 
       if (error.response) {
 
-        alert(
+        setError(
           error.response.data?.detail ||
-          "Invalid username or password."
+          "Login failed. Please try again."
         );
 
       } else {
 
-        alert(
-          "Unable to connect to the server."
+        setError(
+          "Can't reach the server. Make sure the backend is running."
         );
 
       }
@@ -118,12 +127,11 @@ function Login() {
           <div className="brand">
 
             <div className="brand-icon">
-              ╋━
+              <img src="/stoxup-icon.png" alt="" />
             </div>
 
             <div className="brand-name">
-              AI Finance
-              <span> Advisor</span>
+              Stoxup
             </div>
 
           </div>
@@ -162,7 +170,7 @@ function Login() {
             <div className="feature">
 
               <div className="feature-icon blue">
-                📈
+                <SketchIcon name="chart" size={26} />
               </div>
 
               <div>
@@ -182,7 +190,7 @@ function Login() {
             <div className="feature">
 
               <div className="feature-icon green">
-                💼
+                <SketchIcon name="briefcase" size={26} />
               </div>
 
               <div>
@@ -202,7 +210,7 @@ function Login() {
             <div className="feature">
 
               <div className="feature-icon orange">
-                📰
+                <SketchIcon name="news" size={26} />
               </div>
 
               <div>
@@ -222,7 +230,7 @@ function Login() {
             <div className="feature">
 
               <div className="feature-icon purple">
-                💡
+                <SketchIcon name="bulb" size={26} />
               </div>
 
               <div>
@@ -300,7 +308,7 @@ function Login() {
 
       <div className="login-right">
 
-        <div className="login-card">
+        <form className="login-card" onSubmit={loginUser} noValidate>
 
 
           {/* Lock Icon */}
@@ -308,7 +316,7 @@ function Login() {
           <div className="lock-wrapper">
 
             <div className="lock-icon">
-              🔒
+              <SketchIcon name="lock" size={40} />
             </div>
 
           </div>
@@ -324,18 +332,36 @@ function Login() {
             Login to continue to your account
           </p>
 
+          {error && (
+            <div className="form-message form-error" role="alert">
+              {error}
+            </div>
+          )}
+
+          {notice && (
+            <div className="form-message form-info" role="status">
+              {notice}
+            </div>
+          )}
+
 
           {/* Username */}
+
+          <label className="field-label" htmlFor="login-username">
+            Username
+          </label>
 
           <div className="input-group">
 
             <span className="input-icon">
-              👤
+              <SketchIcon name="user" size={21} />
             </span>
 
             <input
+              id="login-username"
+              autoComplete="username"
               type="text"
-              placeholder="Username"
+              placeholder="Enter your username"
               value={username}
               onChange={(e) =>
                 setUsername(e.target.value)
@@ -348,19 +374,25 @@ function Login() {
 
           {/* Password */}
 
+          <label className="field-label" htmlFor="login-password">
+            Password
+          </label>
+
           <div className="input-group">
 
             <span className="input-icon">
-              🔒
+              <SketchIcon name="lock" size={21} />
             </span>
 
             <input
+              id="login-password"
+              autoComplete="current-password"
               type={
                 showPassword
                   ? "text"
                   : "password"
               }
-              placeholder="Password"
+              placeholder="Enter your password"
               value={password}
               onChange={(e) =>
                 setPassword(e.target.value)
@@ -371,11 +403,14 @@ function Login() {
             <button
               type="button"
               className="password-toggle"
+              aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() =>
                 setShowPassword(!showPassword)
               }
             >
-              {showPassword ? "🙈" : "👁️"}
+              {showPassword
+                ? <SketchIcon name="eyeOff" size={22} />
+                : <SketchIcon name="eye" size={22} />}
             </button>
 
           </div>
@@ -408,7 +443,7 @@ function Login() {
               type="button"
               className="forgot-btn"
               onClick={() =>
-                alert(
+                setNotice(
                   "Please contact the administrator to reset your password."
                 )
               }
@@ -423,7 +458,7 @@ function Login() {
 
           <button
             className="login-btn"
-            onClick={loginUser}
+            type="submit"
             disabled={loading}
           >
 
@@ -437,9 +472,7 @@ function Login() {
             ) : (
 
               <>
-                <span>
-                  ➜
-                </span>
+                <SketchIcon name="arrow" size={22} />
 
                 Login
               </>
@@ -461,7 +494,7 @@ function Login() {
 
           </p>
 
-        </div>
+        </form>
 
       </div>
 

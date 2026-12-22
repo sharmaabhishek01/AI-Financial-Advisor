@@ -5,7 +5,7 @@ from app.config import EMBEDDING_MODEL, VECTORSTORE_DIR, get_llm
 MAX_HISTORY = 6
 RELEVANCE_LIMIT = 1.0  # FAISS distance: lower means closer
 
-PROMPT = """You are AI Finance Advisor, a knowledgeable and friendly assistant for investing and personal finance.
+PROMPT = """You are Stoxup, a knowledgeable and friendly AI finance advisor for investing and personal finance.
 
 Scope: stocks, mutual funds, SIPs, portfolios, markets, banking, loans, tax, insurance,
 retirement, budgeting, inflation and the economy. If the question is clearly unrelated to

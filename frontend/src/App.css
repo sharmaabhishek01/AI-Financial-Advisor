@@ -87,6 +87,12 @@ body {
   }
 }
 
+.topnav-brand img {
+  display: block;
+  height: 54px;
+  width: auto;
+}
+
 /* ---------- Dashboard ---------- */
 
 .dash {
@@ -463,7 +469,25 @@ body {
 }
 
 .login-page .brand-icon {
-  background: rgba(255, 255, 255, 0.2);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.brand-icon img,
+.login-container .login-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.login-container .login-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  padding: 0;
+  background: none;
   box-shadow: none;
 }
 
@@ -484,4 +508,240 @@ body {
 .login-page .login-btn:hover,
 .login-container .login-btn:hover {
   background: var(--primary-dark);
+}
+
+/* ---------- Login and Register: clearer forms ---------- */
+
+.field-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-message {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.form-info {
+  background: #eef7ff;
+  border: 1px solid #bfdcf5;
+  color: #1a5a8a;
+}
+
+.form-error {
+  background: #fff3f2;
+  border: 1px solid #f5c6c2;
+  color: #b42318;
+}
+
+.form-success {
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+  color: #067647;
+}
+
+/* Right side of the login page */
+
+.login-page .login-right {
+  background: var(--bg);
+}
+
+.login-page .login-left::after {
+  background: var(--bg);
+}
+
+.login-page .login-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(31, 45, 61, 0.12);
+}
+
+.login-page .lock-icon {
+  background: linear-gradient(135deg, #2a9d8f, #45b5a6);
+  box-shadow: 0 10px 24px rgba(42, 157, 143, 0.28);
+}
+
+.login-page .login-card h2 {
+  color: var(--text);
+}
+
+.login-page .login-subtitle {
+  color: #475569;
+}
+
+.login-page .input-group input,
+.login-container .login-input {
+  height: 54px;
+  border: 1.5px solid #b8c7c5;
+  background: #fff;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.login-page .input-group input::placeholder,
+.login-container .login-input::placeholder {
+  color: #6b7c8d;
+}
+
+.login-page .input-group input:focus,
+.login-container .login-input:focus {
+  border-color: var(--primary);
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.18);
+}
+
+.login-page .login-options label,
+.login-page .register-text,
+.login-container .register-text {
+  color: #475569;
+}
+
+.login-page .login-options input {
+  accent-color: var(--primary);
+}
+
+.login-page .forgot-btn {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.login-page .forgot-btn:hover {
+  text-decoration: underline;
+}
+
+.login-page .register-text a,
+.login-container .register-text a {
+  color: var(--primary-dark);
+}
+
+.login-page .register-text a:hover,
+.login-container .register-text a:hover {
+  color: var(--primary);
+}
+
+.login-page .password-toggle:focus-visible,
+.login-page .forgot-btn:focus-visible,
+.login-page .login-btn:focus-visible,
+.login-container .login-btn:focus-visible,
+.login-container .password-show:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Register card: solid white instead of see-through glass */
+
+.login-container .login-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.login-container .login-title {
+  color: var(--text);
+}
+
+.login-container .login-subtitle {
+  color: #475569;
+}
+
+.login-container .password-show {
+  color: var(--primary-dark);
+}
+
+/* Left panel of the login page: readable on teal */
+
+.login-page .hero-text h1,
+.login-page .hero-text h2 {
+  color: #fff;
+}
+
+.login-page .hero-text h1 span,
+.login-page .hero-text h2 {
+  background: linear-gradient(90deg, #ffffff, #c6fff3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-page .hero-text p,
+.login-page .feature p {
+  color: #e6fffb;
+}
+
+.login-page .feature h3 {
+  color: #fff;
+}
+
+.login-page .feature-icon.blue,
+.login-page .feature-icon.green,
+.login-page .feature-icon.orange,
+.login-page .feature-icon.purple {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.login-page .quote-box {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.login-page .quote-icon,
+.login-page .quote-box span:last-child {
+  color: #d6fff7;
+}
+
+.login-page .chart-background {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.login-page .chart-bars span {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Hide the decorative chart on laptop-size screens, where it covers the text */
+@media (max-width: 1600px) {
+  .login-page .finance-illustration {
+    display: none;
+  }
+}
+
+/* Register page: stack the sections on tablets and phones */
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  /* Show the form first on phones */
+  .login-container .right-section {
+    order: -1;
+  }
+}
+
+/* Register page: lighter text on teal */
+.login-container .left-content > p,
+.login-container .feature-list li {
+  color: #f0fffc;
+}
+
+.login-container .quote-box {
+  border-left-color: #d6fff7;
+}
+
+.login-container .quote-icon {
+  color: #d6fff7;
+}
+
+.login-container .quote-box span:last-child {
+  color: #e6fffb;
 }

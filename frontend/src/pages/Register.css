@@ -450,6 +450,91 @@ body {
    REGISTER / LOGIN TEXT
 ========================================= */
 
+/* =========================================
+   FORM MESSAGES, PASSWORD TOGGLE, DISABLED
+========================================= */
+
+.form-message {
+    margin-bottom: 18px;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+}
+
+.form-error {
+    background: #fff3f2;
+
+    border: 1px solid #f5c6c2;
+
+    color: #b42318;
+}
+
+.form-success {
+    background: #ecfdf3;
+
+    border: 1px solid #abefc6;
+
+    color: #067647;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field .login-input {
+    padding-right: 70px;
+}
+
+.password-show {
+    position: absolute;
+
+    top: 0;
+
+    right: 6px;
+
+    height: 52px;
+
+    padding: 0 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #d6fff7;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.password-show:hover {
+    text-decoration: underline;
+}
+
+.login-btn:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+.login-input:focus-visible,
+.password-show:focus-visible,
+.login-btn:focus-visible {
+    outline: 2px solid #fff;
+
+    outline-offset: 2px;
+}
+
+
 .register-text {
     text-align: center;
 
