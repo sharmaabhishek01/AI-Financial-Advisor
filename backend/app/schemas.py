@@ -12,8 +12,14 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class ChatMessage(BaseModel):
+    role: str
+    text: str
+
+
 class ChatRequest(BaseModel):
-    question: str
+    question: str = Field(max_length=2000)
+    history: list[ChatMessage] = []
 
 
 class PortfolioRequest(BaseModel):

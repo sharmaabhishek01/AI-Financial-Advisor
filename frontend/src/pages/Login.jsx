@@ -6,10 +6,14 @@ import "./Login.css";
 
 function Login() {
 
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(
+    () => localStorage.getItem("rememberedUsername") || ""
+  );
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(
+    () => !!localStorage.getItem("rememberedUsername")
+  );
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -61,9 +65,9 @@ function Login() {
         );
       }
 
-      alert("Login Successful");
+      sessionStorage.removeItem("chat");
 
-      navigate("/chat");
+      navigate("/");
 
     } catch (error) {
 
@@ -72,7 +76,7 @@ function Login() {
       if (error.response) {
 
         alert(
-          error.response.data?.message ||
+          error.response.data?.detail ||
           "Invalid username or password."
         );
 
@@ -118,7 +122,7 @@ function Login() {
             </div>
 
             <div className="brand-name">
-              AI Financial
+              AI Finance
               <span> Advisor</span>
             </div>
 
@@ -443,63 +447,6 @@ function Login() {
             )}
 
           </button>
-
-
-          {/* Divider */}
-
-          <div className="divider">
-
-            <span></span>
-
-            <p>
-              or continue with
-            </p>
-
-            <span></span>
-
-          </div>
-
-
-          {/* Social Buttons */}
-
-          <div className="social-login">
-
-            <button
-              type="button"
-              onClick={() =>
-                alert(
-                  "Google login is not configured yet."
-                )
-              }
-            >
-
-              <span className="google-icon">
-                G
-              </span>
-
-              Google
-
-            </button>
-
-
-            <button
-              type="button"
-              onClick={() =>
-                alert(
-                  "Microsoft login is not configured yet."
-                )
-              }
-            >
-
-              <span className="microsoft-icon">
-                ▦
-              </span>
-
-              Microsoft
-
-            </button>
-
-          </div>
 
 
           {/* Register */}

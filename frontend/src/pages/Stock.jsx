@@ -1,11 +1,15 @@
 import { useState } from "react";
 import axios from "axios";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import "./Stock.css";
 
 function Stock() {
   const [symbol, setSymbol] = useState("");
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [report, setReport] = useState("");
+  const [reportLoading, setReportLoading] = useState(false);
 
   // Format a number in the stock's own currency (₹, $, £ ...)
   const money = (value) => {
@@ -21,18 +25,17 @@ function Stock() {
 
   const getStock = async () => {
     if (!symbol.trim()) {
-      alert("Please enter a stock symbol.");
+      alert("Please enter a stock symbol or company name.");
       return;
     }
 
     try {
       setLoading(true);
+      setReport("");
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/stock/${symbol}`
+        `http://127.0.0.1:8000/stock/${encodeURIComponent(symbol.trim())}`
       );
-
-      console.log(response.data);
 
       setData(response.data);
     } catch (error) {
@@ -44,286 +47,131 @@ function Stock() {
     }
   };
 
+  const getReport = async () => {
+    try {
+      setReportLoading(true);
+      const response = await axios.get(
+        `http://127.0.0.1:8000/stock-analysis/${encodeURIComponent(data.symbol)}`
+      );
+      setReport(response.data.analysis);
+    } catch (error) {
+      alert(error.response?.data?.detail || "Unable to generate the AI report.");
+    } finally {
+      setReportLoading(false);
+    }
+  };
+
+  const items = data
+    ? [
+        { label: "Current Price", value: money(data.current_price) },
+        { label: "Predicted Next-Day Price", value: money(data.predicted_price), highlight: true },
+        { label: "Expected Change", change: data.expected_change_percent },
+        { label: "Sector", value: data.sector || "N/A" },
+        { label: "Industry", value: data.industry || "N/A", industry: true },
+        { label: "PE Ratio", value: data.pe_ratio != null ? data.pe_ratio.toFixed(2) : "N/A" },
+        { label: "Market Cap", value: money(data.market_cap) },
+        { label: "Typical Model Error", value: data.model_mae != null ? money(data.model_mae) : "N/A" },
+      ]
+    : [];
+
   return (
     <div className="stock-container">
 
-      {/* ================= HEADER ================= */}
-
       <div className="stock-header">
-        <h1>ılılılılılılı Stock Analyzer</h1>
-
-        <p>
-          Analyze stocks using Machine Learning and AI.
-        </p>
+        <h1>Stock Analyzer</h1>
+        <p>Analyze stocks using machine learning and AI.</p>
       </div>
 
-
-      {/* ================= SEARCH ================= */}
-
       <div className="search-box">
-
         <input
           type="text"
-          placeholder="Enter Stock Symbol (Example: INFY.NS)"
+          aria-label="Stock symbol or company name"
+          placeholder="Symbol or company name (e.g. INFY.NS, Apple)"
           value={symbol}
-          onChange={(e) =>
-            setSymbol(e.target.value.toUpperCase())
-          }
+          onChange={(e) => setSymbol(e.target.value.toUpperCase())}
           onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              getStock();
-            }
+            if (e.key === "Enter") getStock();
           }}
         />
 
-        <button
-          onClick={getStock}
-          disabled={loading}
-        >
+        <button onClick={getStock} disabled={loading}>
           {loading ? "Loading..." : "Analyze"}
         </button>
-
       </div>
 
-
-      {/* ================= STOCK RESULT ================= */}
-
       {data ? (
-
         <div className="stock-result-box">
 
-          {/* COMPANY HEADER */}
-
           <div className="result-header">
-
             <div className="company-section">
-
-              <h2>
-                {data.company || "N/A"}
-              </h2>
-
-              <span>
-                AI-Powered Stock Analysis
-              </span>
-
+              <h2>{data.company || "N/A"}</h2>
+              <span>{data.symbol}</span>
             </div>
 
-
-            {/* RECOMMENDATION */}
-
-            <div
-              className={`recommendation ${data.recommendation?.toLowerCase()
-                }`}
-            >
+            <div className={`recommendation ${data.recommendation?.toLowerCase()}`}>
               {data.recommendation || "N/A"}
             </div>
-
           </div>
-
-
-          {/* DIVIDER */}
 
           <div className="result-divider"></div>
 
-
-          {/* ================= STOCK INFORMATION ================= */}
-
           <div className="stock-info-grid">
+            {items.map((item) => (
+              <div key={item.label} className={`info-item ${item.highlight ? "highlight" : ""}`}>
+                <span className="info-label">{item.label}</span>
 
-            {/* CURRENT PRICE */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                Current Price
-              </span>
-
-              <span className="info-value">
-                {money(data.current_price)}
-              </span>
-
-            </div>
-
-
-            {/* PREDICTED PRICE */}
-
-            <div className="info-item highlight">
-
-              <span className="info-label">
-                𖣠 Predicted Price
-              </span>
-
-              <span className="info-value">
-                {money(data.predicted_price)}
-              </span>
-
-            </div>
-
-
-            {/* EXPECTED CHANGE */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                〽 Expected Change
-              </span>
-
-              <span
-                className={`change-value ${data.expected_change_percent >= 0
-                  ? "positive"
-                  : "negative"
-                  }`}
-              >
-                {data.expected_change_percent != null
-                  ? `${data.expected_change_percent} %`
-                  : "N/A"}
-              </span>
-
-            </div>
-
-
-            {/* SECTOR */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                𓊒 Sector
-              </span>
-
-              <span className="info-value">
-                {data.sector || "N/A"}
-              </span>
-
-            </div>
-
-
-            {/* INDUSTRY */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                🏬 Industry
-              </span>
-
-              <span className="info-value industry-value">
-                {data.industry || "N/A"}
-              </span>
-
-            </div>
-
-
-            {/* PE RATIO */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                ــــــــﮩ٨ـ PE Ratio
-              </span>
-
-              <span className="info-value">
-                {data.pe_ratio != null
-                  ? data.pe_ratio.toFixed(2)
-                  : "N/A"}
-              </span>
-
-            </div>
-
-
-            {/* MARKET CAP */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                ⓘ Market Cap
-              </span>
-
-              <span className="info-value">
-
-                {money(data.market_cap)}
-
-              </span>
-
-            </div>
-
-
-            {/* MODEL MAE */}
-
-            <div className="info-item">
-
-              <span className="info-label">
-                𖡎 Model MAE
-              </span>
-
-              <span className="info-value">
-                {data.model_mae != null
-                  ? data.model_mae
-                  : "N/A"}
-              </span>
-
-            </div>
-
+                {"change" in item ? (
+                  <span className={`change-value ${item.change >= 0 ? "positive" : "negative"}`}>
+                    {item.change != null ? `${item.change > 0 ? "+" : ""}${item.change}%` : "N/A"}
+                  </span>
+                ) : (
+                  <span className={`info-value ${item.industry ? "industry-value" : ""}`}>
+                    {item.value}
+                  </span>
+                )}
+              </div>
+            ))}
           </div>
 
-
-          {/* ================= BOTTOM SUMMARY ================= */}
-
           <div className="analysis-summary">
-
-            <div className="summary-title">
-              𓂃🖋 Analysis Summary
-            </div>
+            <div className="summary-title">Analysis Summary</div>
 
             <p>
-
-              Based on the machine learning prediction,
-              <strong>
-                {" "}
-                {data.company || "this stock"}
-              </strong>{" "}
-              has a predicted price of{" "}
-
-              <strong>{money(data.predicted_price)}</strong>
-
-              {" "}compared to the current price of{" "}
-
-              <strong>{money(data.current_price)}</strong>
-
-              . The model currently recommends{" "}
-
-              <strong>
-                {data.recommendation || "N/A"}
-              </strong>
-
-              .
-
+              Based on the machine learning prediction,{" "}
+              <strong>{data.company || "this stock"}</strong> has an estimated next-day price of{" "}
+              <strong>{money(data.predicted_price)}</strong> compared to the current price of{" "}
+              <strong>{money(data.current_price)}</strong>. The model currently signals{" "}
+              <strong>{data.recommendation || "N/A"}</strong>.
             </p>
 
+            <button className="report-btn" onClick={getReport} disabled={reportLoading}>
+              {reportLoading ? "Writing report..." : "Generate AI Report"}
+            </button>
+
+            {report && (
+              <div className="report-body">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{report}</ReactMarkdown>
+              </div>
+            )}
+
+            <p className="stock-disclaimer">
+              The prediction is a statistical estimate for the next trading day, not financial advice.
+            </p>
           </div>
 
         </div>
-
       ) : (
-
-        /* ================= EMPTY STATE ================= */
-
         <div className="empty-stock">
+          <div className="empty-icon">📈</div>
 
-          <div className="empty-icon">
-            ﮩ٨ـﮩﮩ٨ـ
-          </div>
-
-          <h2>
-            Stock Analysis
-          </h2>
+          <h2>Stock Analysis</h2>
 
           <p>
-            Enter a stock symbol above and click
+            Enter a stock symbol or company name above and click
             <strong> Analyze </strong>
             to get AI-powered stock insights.
           </p>
-
         </div>
-
       )}
 
     </div>

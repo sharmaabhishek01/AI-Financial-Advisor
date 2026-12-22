@@ -18,9 +18,9 @@ function Portfolio() {
 
   const updateHolding = (index, field, value) => {
 
-    const updated = [...holdings];
-
-    updated[index][field] = value;
+    const updated = holdings.map((item, i) =>
+      i === index ? { ...item, [field]: value } : item
+    );
 
     setHoldings(updated);
   };
@@ -92,7 +92,7 @@ function Portfolio() {
 
       <div className="portfolio-header">
 
-        <h1>𖠩 Portfolio Analyzer</h1>
+        <h1>Portfolio Analyzer</h1>
 
         <p>
           Analyze your investments using AI.
@@ -115,7 +115,7 @@ function Portfolio() {
 
               <input
                 type="text"
-                placeholder="Stock Symbol (AAPL / TSLA / TCS.NS)"
+                placeholder="Symbol or company (AAPL, TCS.NS, Tesla)"
                 value={item.symbol}
                 onChange={(e) =>
                   updateHolding(
@@ -145,9 +145,10 @@ function Portfolio() {
 
                   <button
                     className="remove-btn"
+                    aria-label="Remove stock"
                     onClick={() => removeHolding(index)}
                   >
-                    Х
+                    ✕
                   </button>
 
                 )
@@ -196,7 +197,7 @@ function Portfolio() {
                 <h3>Total Investment</h3>
 
                 <p>
-                  ₹ {result.portfolio.total_investment}
+                  {result.portfolio.total_investment.toLocaleString("en-IN")}
                 </p>
 
               </div>

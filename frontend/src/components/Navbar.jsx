@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { FaBars, FaChartLine, FaComments, FaNewspaper, FaRobot, FaTimes, FaWallet } from "react-icons/fa";
+import { FaBars, FaChartLine, FaComments, FaHome, FaNewspaper, FaRobot, FaTimes, FaWallet } from "react-icons/fa";
 import "./Navbar.css";
 
 const links = [
+  { name: "Dashboard", path: "/", icon: <FaHome />, end: true },
   { name: "Chat", path: "/chat", icon: <FaComments /> },
   { name: "Stocks", path: "/stock", icon: <FaChartLine /> },
   { name: "Portfolio", path: "/portfolio", icon: <FaWallet /> },
@@ -16,14 +17,15 @@ function Navbar() {
 
   const logout = () => {
     localStorage.removeItem("token");
+    sessionStorage.removeItem("chat");
     navigate("/login");
   };
 
   return (
     <header className="topnav">
-      <NavLink to="/chat" className="topnav-brand" onClick={() => setOpen(false)}>
+      <NavLink to="/" className="topnav-brand" onClick={() => setOpen(false)}>
         <FaRobot />
-        <span>AI Financial Advisor</span>
+        <span>AI Finance Advisor</span>
       </NavLink>
 
       <button
@@ -38,7 +40,7 @@ function Navbar() {
 
       <nav className={`topnav-menu ${open ? "open" : ""}`}>
         {links.map((link) => (
-          <NavLink key={link.path} to={link.path} className="topnav-link" onClick={() => setOpen(false)}>
+          <NavLink key={link.path} to={link.path} end={link.end} className="topnav-link" onClick={() => setOpen(false)}>
             {link.icon}
             <span>{link.name}</span>
           </NavLink>

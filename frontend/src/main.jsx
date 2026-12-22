@@ -18,6 +18,7 @@ axios.interceptors.response.use(
     const { status, data } = error.response ?? {}
     if (status === 401 && !error.config.url.endsWith('/login')) {
       localStorage.removeItem('token')
+      sessionStorage.removeItem('chat')
       window.location.assign('/login')
     }
     // Turn validation error lists into readable text

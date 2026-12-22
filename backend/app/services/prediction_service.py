@@ -1,315 +1,99 @@
-
-import yfinance as yf
+import numpy as np
 import pandas as pd
-
-from xgboost import XGBRegressor
+import yfinance as yf
 from sklearn.metrics import mean_absolute_error
+from xgboost import XGBRegressor
 
-def predict_stock_price(symbol):
+COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
+FEATURES = [
+    "Return_1", "Return_5", "Return_10",
+    "Close_vs_SMA5", "Close_vs_SMA20", "Close_vs_EMA20",
+    "Volatility_10", "Range", "Volume_ratio",
+]
 
+
+def _build_features(df: pd.DataFrame) -> pd.DataFrame:
+    close = df["Close"]
+    out = pd.DataFrame(index=df.index)
+    out["Return_1"] = close.pct_change(1)
+    out["Return_5"] = close.pct_change(5)
+    out["Return_10"] = close.pct_change(10)
+    out["Close_vs_SMA5"] = close / close.rolling(5).mean() - 1
+    out["Close_vs_SMA20"] = close / close.rolling(20).mean() - 1
+    out["Close_vs_EMA20"] = close / close.ewm(span=20, adjust=False).mean() - 1
+    out["Volatility_10"] = close.pct_change().rolling(10).std()
+    out["Range"] = (df["High"] - df["Low"]) / close
+    out["Volume_ratio"] = df["Volume"] / df["Volume"].rolling(20).mean()
+    return out.replace([np.inf, -np.inf], np.nan)
+
+
+def predict_stock_price(symbol: str) -> dict:
+    """Estimate the next trading day's close with a small XGBoost model.
+
+    The model learns the next-day *return* (not the raw price), which avoids the
+    common mistake of a tree model being unable to predict prices above its training range.
+    """
     try:
-
-        print(
-            f"Getting historical data for {symbol}"
-        )
-
-
-        df = yf.download(
-            symbol,
-            period="2y",
-            progress=False,
-            auto_adjust=False
-        )
-
+        df = yf.download(symbol, period="3y", progress=False, auto_adjust=False)
         if df.empty:
+            return {"error": f"No historical stock data found for {symbol}."}
 
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+
+        missing = [c for c in COLUMNS if c not in df.columns]
+        if missing:
+            return {"error": f"Missing stock columns: {missing}"}
+
+        df = df[COLUMNS].apply(pd.to_numeric, errors="coerce").dropna()
+        current_price = float(df["Close"].iloc[-1])
+
+        features = _build_features(df)
+        target = df["Close"].shift(-1) / df["Close"] - 1  # next-day return
+
+        usable = features.join(target.rename("Target")).dropna()
+        if len(usable) < 120:
             return {
-                "error":
-                    f"No historical stock data found for {symbol}."
+                "current_price": round(current_price, 2),
+                "predicted_price": round(current_price, 2),
+                "expected_change_percent": 0.0,
+                "recommendation": "HOLD",
+                "model_mae": None,
             }
 
-
-        if isinstance(
-            df.columns,
-            pd.MultiIndex
-        ):
-
-            df.columns = (
-                df.columns
-                .get_level_values(0)
-            )
-
-        required_columns = [
-            "Open",
-            "High",
-            "Low",
-            "Close",
-            "Volume"
-        ]
-
-        missing_columns = [
-            col
-            for col in required_columns
-            if col not in df.columns
-        ]
-
-        if missing_columns:
-
-            return {
-                "error":
-                    f"Missing stock columns: "
-                    f"{missing_columns}"
-            }
-
-        df = df[
-            required_columns
-        ].copy()
-
-
-        for column in required_columns:
-
-            df[column] = pd.to_numeric(
-                df[column],
-                errors="coerce"
-            )
-
-
-        df["SMA_5"] = (
-            df["Close"]
-            .rolling(5)
-            .mean()
-        )
-
-        df["SMA_20"] = (
-            df["Close"]
-            .rolling(20)
-            .mean()
-        )
-
-        df["EMA_20"] = (
-            df["Close"]
-            .ewm(
-                span=20,
-                adjust=False
-            )
-            .mean()
-        )
-
-        df["Daily_Return"] = (
-            df["Close"]
-            .pct_change()
-        )
-
-        df["Volatility"] = (
-            df["Daily_Return"]
-            .rolling(10)
-            .std()
-        )
-
-
-        df["Target"] = (
-            df["Close"]
-            .shift(-1)
-        )
-
-
-        df.dropna(
-            inplace=True
-        )
-
-
-        if len(df) < 60:
-
-            current_price = float(
-                df["Close"].iloc[-1]
-            )
-
-            return {
-
-                "current_price":
-                    round(
-                        current_price,
-                        2
-                    ),
-
-                "predicted_price":
-                    round(
-                        current_price,
-                        2
-                    ),
-
-                "expected_change_percent":
-                    0.0,
-
-                "recommendation":
-                    "HOLD",
-
-                "model_mae":
-                    None
-
-            }
-
-
-        features = [
-
-            "Open",
-
-            "High",
-
-            "Low",
-
-            "Close",
-
-            "Volume",
-
-            "SMA_5",
-
-            "SMA_20",
-
-            "EMA_20",
-
-            "Daily_Return",
-
-            "Volatility"
-
-        ]
-
-        X = df[features]
-
-        y = df["Target"]
-
-
-        split = int(
-            len(df) * 0.8
-        )
-
-        X_train = X.iloc[
-            :split
-        ]
-
-        X_test = X.iloc[
-            split:
-        ]
-
-        y_train = y.iloc[
-            :split
-        ]
-
-        y_test = y.iloc[
-            split:
-        ]
-
+        split = int(len(usable) * 0.8)
+        train, test = usable.iloc[:split], usable.iloc[split:]
 
         model = XGBRegressor(
-
-            n_estimators=300,
-
-            learning_rate=0.05,
-
-            max_depth=6,
-
-            subsample=0.8,
-
-            colsample_bytree=0.8,
-
-            objective="reg:squarederror",
-
-            random_state=42
-
+            n_estimators=200, learning_rate=0.03, max_depth=3,
+            subsample=0.8, colsample_bytree=0.8, random_state=42,
         )
+        model.fit(train[FEATURES].astype(float), train["Target"])
 
+        # Error on data the model has not seen, converted to price units
+        test_pred = model.predict(test[FEATURES].astype(float))
+        mae_price = float(mean_absolute_error(test["Target"], test_pred)) * current_price
 
-        model.fit(
-            X_train,
-            y_train
-        )
+        # Retrain on everything, then predict from the LATEST row (today's close)
+        model.fit(usable[FEATURES].astype(float), usable["Target"])
+        latest = features.iloc[[-1]][FEATURES].astype(float)
+        if latest.isna().any(axis=None):
+            return {"error": "Not enough recent data to make a prediction."}
 
+        predicted_return = float(model.predict(latest)[0])
+        predicted_price = current_price * (1 + predicted_return)
+        change = predicted_return * 100
 
-        predictions = model.predict(
-            X_test
-        )
-
-
-        mae = float(
-            mean_absolute_error(
-                y_test,
-                predictions
-            )
-        )
-
-        latest = X.tail(1)
-
-        predicted_price = float(
-            model.predict(
-                latest
-            )[0]
-        )
-
-        current_price = float(
-            df["Close"].iloc[-1]
-        )
-
-        change = (
-            (
-                predicted_price
-                - current_price
-            )
-            / current_price
-        ) * 100
-
-        change = float(change)
-
-        if change > 2:
-
-            recommendation = "BUY"
-
-        elif change < -2:
-
-            recommendation = "SELL"
-
-        else:
-
-            recommendation = "HOLD"
+        # A one-day estimate is small, so use tighter thresholds than a weekly move
+        recommendation = "BUY" if change > 0.5 else "SELL" if change < -0.5 else "HOLD"
 
         return {
-
-            "current_price":
-                round(
-                    current_price,
-                    2
-                ),
-
-            "predicted_price":
-                round(
-                    predicted_price,
-                    2
-                ),
-
-            "expected_change_percent":
-                round(
-                    change,
-                    2
-                ),
-
-            "recommendation":
-                recommendation,
-
-            "model_mae":
-                round(
-                    mae,
-                    2
-                )
-
+            "current_price": round(current_price, 2),
+            "predicted_price": round(predicted_price, 2),
+            "expected_change_percent": round(change, 2),
+            "recommendation": recommendation,
+            "model_mae": round(mae_price, 2),
         }
-
     except Exception as e:
-
-        print(
-            f"Prediction error for {symbol}:",
-            e
-        )
-
-        return {
-            "error":
-                str(e)
-        }
+        print(f"Prediction error for {symbol}:", e)
+        return {"error": "Unable to calculate a prediction for this stock."}

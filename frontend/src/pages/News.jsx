@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 function News() {
 
   const [summary, setSummary] = useState("");
+  const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const getNews = async () => {
@@ -21,13 +22,16 @@ function News() {
       );
 
       setSummary(response.data.summary);
+      setSources(response.data.sources || []);
 
     } catch (error) {
 
       console.log(error);
 
+      setSources([]);
+
       setSummary(
-        "# Unable to fetch financial news.\n\nPlease try again later."
+        `# Unable to fetch financial news.\n\n${error.response?.data?.detail || "Please try again later."}`
       );
 
     } finally {
@@ -93,6 +97,22 @@ function News() {
               </ReactMarkdown>
 
             </div>
+
+            {sources.length > 0 && (
+              <div className="news-sources">
+                <h3>Sources</h3>
+                <ul>
+                  {sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        {s.title}
+                      </a>
+                      {s.source && <span> — {s.source}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
           </div>
 

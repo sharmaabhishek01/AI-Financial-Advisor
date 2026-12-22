@@ -1,8 +1,487 @@
+/* =====================================================
+   THEME: light and soft
+   This file loads after every page stylesheet, so the
+   colours below replace the older dark-blue ones.
+   Change the palette here to restyle the whole app.
+===================================================== */
+
 :root {
   --nav-h: 64px;
+
+  --bg: #f2f7f6;
+  --surface: #ffffff;
+  --surface-soft: #f4faf9;
+  --text: #1f2d3d;
+  --muted: #64748b;
+  --border: #e1eae8;
+
+  --primary: #2a9d8f;
+  --primary-dark: #21867a;
+  --primary-soft: #e3f3f1;
+
+  --up: #16a34a;
+  --down: #dc2626;
+
+  --shadow: 0 6px 20px rgba(31, 45, 61, 0.07);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
 }
 
 .main-content {
   min-height: calc(100vh - var(--nav-h));
-  background: #0f172a;
+  background: var(--bg);
+}
+
+/* ---------- Navbar ---------- */
+
+.topnav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topnav-brand {
+  color: var(--text);
+}
+
+.topnav-brand svg {
+  color: var(--primary);
+}
+
+.topnav-link {
+  color: var(--muted);
+}
+
+.topnav-link:hover {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.topnav-link.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.topnav-logout {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.topnav-logout:hover {
+  border-color: #f2b8b5;
+  background: #fff5f5;
+  color: var(--down);
+}
+
+.topnav-toggle {
+  color: var(--text);
+}
+
+@media (max-width: 980px) {
+  .topnav-menu {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- Dashboard ---------- */
+
+.dash {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.dash-hero h1,
+.dash-title {
+  color: var(--text);
+}
+
+.dash-hero p,
+.dash-note,
+.dash-market-name {
+  color: var(--muted);
+}
+
+.dash-market,
+.dash-action {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.dash-market strong,
+.dash-action strong {
+  color: var(--text);
+}
+
+.dash-market .up {
+  color: var(--up);
+}
+
+.dash-market .down {
+  color: var(--down);
+}
+
+.dash-action {
+  color: var(--muted);
+}
+
+.dash-action:hover {
+  border-color: var(--primary);
+  background: var(--surface-soft);
+}
+
+.dash-action-icon {
+  color: var(--primary);
+}
+
+/* ---------- Chat ---------- */
+
+.chat {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.chat-welcome h1 {
+  color: var(--text);
+}
+
+.chat-welcome p,
+.chat-clear,
+.msg-action,
+.chat-note {
+  color: var(--muted);
+}
+
+.chat-suggestions button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.chat-suggestions button:hover {
+  border-color: var(--primary);
+  background: var(--surface-soft);
+}
+
+.chat-clear:hover:not(:disabled) {
+  color: var(--down);
+}
+
+.msg.user {
+  background: var(--primary);
+  color: #fff;
+}
+
+.msg.ai {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.msg.error {
+  background: #fff3f2;
+  border-color: #f5c6c2;
+  color: #b42318;
+}
+
+.msg.ai h1,
+.msg.ai h2,
+.msg.ai h3,
+.msg.ai h4 {
+  color: var(--text);
+}
+
+.msg.ai a {
+  color: var(--primary-dark);
+}
+
+.msg.ai code {
+  background: var(--primary-soft);
+}
+
+.msg.ai blockquote {
+  border-left-color: var(--primary);
+  color: var(--muted);
+}
+
+.msg.ai th,
+.msg.ai td {
+  border-color: var(--border);
+}
+
+.msg.ai th {
+  background: var(--primary-soft);
+}
+
+.msg-action:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.msg.typing span {
+  background: var(--primary);
+}
+
+.chat-footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.chat-input {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.chat-input:focus-within {
+  border-color: var(--primary);
+}
+
+.chat-input textarea {
+  color: var(--text);
+}
+
+.chat-input textarea::placeholder {
+  color: #94a3b8;
+}
+
+.chat-input button {
+  background: var(--primary);
+}
+
+.chat-input button:disabled {
+  background: #d5e2e0;
+  color: #fff;
+}
+
+/* ---------- Stocks ---------- */
+
+.stock-container {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.stock-header {
+  color: var(--text);
+}
+
+.stock-header p {
+  color: var(--muted);
+}
+
+.search-box input {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+}
+
+.search-box button,
+.report-btn {
+  background: var(--primary);
+}
+
+.search-box button:hover {
+  background: var(--primary-dark);
+}
+
+.stock-result-box,
+.empty-stock {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.info-item.highlight {
+  background: var(--primary-soft);
+}
+
+.info-item.highlight .info-value {
+  color: var(--primary-dark);
+}
+
+.analysis-summary {
+  background: var(--surface-soft);
+  border-left-color: var(--primary);
+}
+
+.report-body {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.report-body th,
+.report-body td {
+  border-color: var(--border);
+}
+
+/* ---------- News ---------- */
+
+.news-container {
+  background: var(--bg);
+}
+
+.news-container .news-header h1 {
+  color: var(--text);
+}
+
+.news-container .news-header p {
+  color: var(--muted);
+}
+
+.news-container .news-btn {
+  background: var(--primary);
+  box-shadow: 0 8px 20px rgba(42, 157, 143, 0.28);
+}
+
+.news-container .news-btn:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 12px 26px rgba(42, 157, 143, 0.34);
+}
+
+.news-container .news-card,
+.news-container .empty-state {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+}
+
+.news-container .news-card h2 {
+  color: var(--primary-dark);
+}
+
+.news-container .empty-state p,
+.news-container .markdown-body blockquote {
+  color: var(--muted);
+}
+
+.news-container .markdown-body {
+  color: var(--text);
+}
+
+.news-container .markdown-body h1,
+.news-container .markdown-body h2,
+.news-container .markdown-body h3 {
+  color: var(--text);
+}
+
+.news-container .markdown-body strong {
+  color: var(--primary-dark);
+}
+
+.news-container .markdown-body code {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.news-container .markdown-body pre {
+  background: var(--surface-soft);
+}
+
+.news-container .markdown-body table th,
+.news-container .markdown-body table td {
+  border-color: var(--border);
+}
+
+.news-container .markdown-body blockquote {
+  border-left-color: var(--primary);
+}
+
+.news-container .news-sources {
+  border-top-color: var(--border);
+}
+
+.news-container .news-sources a {
+  color: var(--primary-dark);
+}
+
+/* ---------- Portfolio ---------- */
+
+.portfolio-container .portfolio-header h1 {
+  color: var(--text);
+}
+
+.portfolio-container .portfolio-header p {
+  color: var(--muted);
+}
+
+.portfolio-container .portfolio-form,
+.portfolio-container .stat-card,
+.portfolio-container .ai-review-card,
+.portfolio-container .empty-state {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.portfolio-container .holding-row input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(42, 157, 143, 0.2);
+}
+
+.portfolio-container .add-btn {
+  background: var(--primary);
+}
+
+.portfolio-container .add-btn:hover {
+  background: var(--primary-dark);
+}
+
+.portfolio-container .analyze-btn {
+  background: var(--primary);
+}
+
+.portfolio-container .analyze-btn:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 10px 25px rgba(42, 157, 143, 0.28);
+}
+
+.portfolio-container .stat-card p {
+  color: var(--primary-dark);
+}
+
+.portfolio-container .markdown-body th {
+  background: var(--primary);
+}
+
+.portfolio-container .markdown-body::-webkit-scrollbar-thumb {
+  background: var(--primary);
+}
+
+/* ---------- Login and Register ---------- */
+
+.login-page .login-left {
+  background:
+    radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.16), transparent 45%),
+    linear-gradient(135deg, #1f7a6f, #2a9d8f 60%, #45b5a6);
+}
+
+.login-page .brand-icon {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.login-page .brand-name span {
+  color: #d6fff7;
+}
+
+.login-container {
+  background: linear-gradient(135deg, #1f7a6f, #2a9d8f 60%, #45b5a6);
+}
+
+.login-page .login-btn,
+.login-container .login-btn {
+  background: var(--primary);
+  box-shadow: 0 8px 20px rgba(42, 157, 143, 0.3);
+}
+
+.login-page .login-btn:hover,
+.login-container .login-btn:hover {
+  background: var(--primary-dark);
 }

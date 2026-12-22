@@ -1,23 +1,41 @@
 import yfinance as yf
 
 from app.config import get_llm
+from app.services.ticker_service import get_ticker
 
 
 def analyze_portfolio(portfolio):
+    """portfolio maps a symbol or company name to the amount invested."""
 
-    total_investment = sum(portfolio.values())
+    holdings = {}
+    unknown = []
+
+    for name, amount in portfolio.items():
+        symbol = get_ticker(name)
+        if symbol is None:
+            unknown.append(name)
+        else:
+            holdings[symbol] = holdings.get(symbol, 0) + amount
+
+    if unknown:
+        raise ValueError("Couldn't find these stocks: " + ", ".join(unknown))
+
+    total_investment = sum(holdings.values())
 
     stocks = []
 
-    for symbol, amount in portfolio.items():
+    for symbol, amount in holdings.items():
 
-        stock = yf.Ticker(symbol)
-        info = stock.info
+        try:
+            info = yf.Ticker(symbol).info
+        except Exception:
+            info = {}
 
         stocks.append({
             "symbol": symbol,
-            "company": info.get("longName", symbol),
+            "company": info.get("longName") or info.get("shortName") or symbol,
             "sector": info.get("sector", "Unknown"),
+            "currency": info.get("currency", "USD"),
             "investment": amount,
             "percentage": round((amount / total_investment) * 100, 2)
         })
@@ -33,7 +51,8 @@ def portfolio_ai_review(portfolio_data):
     prompt = f"""
 You are a professional CFA and Financial Advisor.
 
-Analyze the following investment portfolio.
+Analyze the following investment portfolio. Amounts are in the unit the user entered
+(currency shown per stock); do not convert currencies.
 
 Portfolio Data:
 {portfolio_data}

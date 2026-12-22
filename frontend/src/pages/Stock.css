@@ -2,6 +2,61 @@
    MAIN CONTAINER
 ===================================================== */
 
+.report-btn {
+    margin-top: 18px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.report-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.report-body {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .05);
+    line-height: 1.65;
+    overflow-x: auto;
+}
+
+.report-body h1,
+.report-body h2,
+.report-body h3 {
+    margin: 16px 0 8px;
+    font-size: 1.1rem;
+}
+
+.report-body ul {
+    padding-left: 22px;
+}
+
+.report-body table {
+    border-collapse: collapse;
+    min-width: 100%;
+    margin: 10px 0;
+}
+
+.report-body th,
+.report-body td {
+    padding: 8px 12px;
+    border: 1px solid #334155;
+    text-align: left;
+}
+
+.stock-disclaimer {
+    margin-top: 16px;
+    font-size: .82rem;
+    opacity: .65;
+}
+
 .stock-container {
     min-height: calc(100vh - var(--nav-h));
 

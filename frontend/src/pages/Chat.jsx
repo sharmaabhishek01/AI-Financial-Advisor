@@ -49,17 +49,25 @@ function Chat() {
     const userQuestion = text.trim();
     if (!userQuestion || loading) return;
 
+    // Recent conversation, so follow-up questions make sense
+    const history = messages
+      .filter((m) => m.type === "user" || m.type === "ai")
+      .slice(-6)
+      .map((m) => ({ role: m.type === "user" ? "user" : "assistant", text: m.text }));
+
     setMessages((prev) => [...prev, { type: "user", text: userQuestion }]);
     setQuestion("");
     setLoading(true);
 
     try {
-      const { data } = await axios.post("http://127.0.0.1:8000/chat", { question: userQuestion });
+      const { data } = await axios.post("http://127.0.0.1:8000/chat", { question: userQuestion, history });
       setMessages((prev) => [...prev, { type: "ai", text: data.answer }]);
     } catch (error) {
-      const text = error.response
-        ? "The advisor couldn't answer that. Check the backend terminal for the error."
-        : "Can't reach the server. Make sure the backend is running.";
+      const text = error.response?.status === 502
+        ? error.response.data.detail
+        : error.response
+          ? "The advisor couldn't answer that. Check the backend terminal for the error."
+          : "Can't reach the server. Make sure the backend is running.";
       setMessages((prev) => [...prev, { type: "error", text, retry: userQuestion }]);
     } finally {
       setLoading(false);
@@ -85,7 +93,7 @@ function Chat() {
         <div className="chat-column">
           {messages.length === 0 ? (
             <div className="chat-welcome">
-              <h1>What would you like to know about your money?</h1>
+              <h1>Hi, I'm your AI Finance Advisor</h1>
               <p>Ask about stocks, mutual funds, SIPs, tax or personal finance.</p>
               <div className="chat-suggestions">
                 {SUGGESTIONS.map((s) => (
