@@ -4,6 +4,7 @@ python-dotenv
 requests
 sqlalchemy
 psycopg2-binary
+psycopg[binary]
 python-jose[cryptography]
 passlib
 langchain
