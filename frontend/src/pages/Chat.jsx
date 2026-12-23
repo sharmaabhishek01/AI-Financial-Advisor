@@ -60,7 +60,7 @@ function Chat() {
     setLoading(true);
 
     try {
-      const { data } = await axios.post("http://127.0.0.1:8000/chat", { question: userQuestion, history });
+      const { data } = await axios.post("/chat", { question: userQuestion, history });
       setMessages((prev) => [...prev, { type: "ai", text: data.answer }]);
     } catch (error) {
       const text = error.response?.status === 502

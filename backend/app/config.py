@@ -10,9 +10,10 @@ PROJECT_DIR = BACKEND_DIR.parent
 
 load_dotenv(PROJECT_DIR / ".env")
 load_dotenv(PROJECT_DIR / ".env.local")
+load_dotenv(BACKEND_DIR / ".env")
 
 DOCUMENTS_DIR = BACKEND_DIR / "documents"
-VECTORSTORE_DIR = PROJECT_DIR / "vectorstore"
+VECTORSTORE_DIR = Path(os.getenv("VECTORSTORE_DIR", BACKEND_DIR / "vectorstore"))
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -23,10 +24,11 @@ def require(name: str) -> str:
     return value
 
 
-DATABASE_URL = require("DATABASE_URL")
+# Some hosts give "postgres://", which SQLAlchemy no longer accepts
+DATABASE_URL = require("DATABASE_URL").replace("postgres://", "postgresql://", 1)
 SECRET_KEY = require("SECRET_KEY")
 NEWS_API_KEY = os.getenv("NEWS_API_KEY")
-CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
 
 
 @lru_cache

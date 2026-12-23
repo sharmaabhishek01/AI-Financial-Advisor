@@ -34,7 +34,7 @@ function Stock() {
       setReport("");
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/stock/${encodeURIComponent(symbol.trim())}`
+        `/stock/${encodeURIComponent(symbol.trim())}`
       );
 
       setData(response.data);
@@ -51,7 +51,7 @@ function Stock() {
     try {
       setReportLoading(true);
       const response = await axios.get(
-        `http://127.0.0.1:8000/stock-analysis/${encodeURIComponent(data.symbol)}`
+        `/stock-analysis/${encodeURIComponent(data.symbol)}`
       );
       setReport(response.data.analysis);
     } catch (error) {

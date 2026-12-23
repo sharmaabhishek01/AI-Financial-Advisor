@@ -64,7 +64,7 @@ function Portfolio() {
       });
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/portfolio-analysis",
+        "/portfolio-analysis",
         {
           holdings: portfolio
         }

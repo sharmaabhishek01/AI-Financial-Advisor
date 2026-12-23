@@ -728,6 +728,47 @@ body {
   }
 }
 
+/* ---------- Sketch icons on Login and Register ---------- */
+
+.sketch-icon {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.login-page .feature-icon,
+.login-page .lock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.login-page .input-icon,
+.login-page .password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5f6e;
+}
+
+.login-page .password-toggle:hover {
+  color: var(--primary-dark);
+}
+
+.login-page .login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-container .feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 /* Register page: lighter text on teal */
 .login-container .left-content > p,
 .login-container .feature-list li {

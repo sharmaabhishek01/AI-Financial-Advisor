@@ -52,7 +52,7 @@ function Register() {
       setLoading(true);
       setError("");
 
-      await axios.post("http://127.0.0.1:8000/register", clean);
+      await axios.post("/register", clean);
 
       setSuccess("Account created! Taking you to the login page...");
       redirectTimer.current = setTimeout(() => navigate("/login"), 1500);

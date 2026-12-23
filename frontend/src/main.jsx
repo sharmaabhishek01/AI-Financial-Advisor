@@ -4,6 +4,9 @@ import './index.css'
 import App from './App.jsx'
 import axios from 'axios'
 
+// Backend address. Set VITE_API_URL when building for a server (see frontend/.env.example)
+axios.defaults.baseURL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+
 // Send the login token with every API request
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')

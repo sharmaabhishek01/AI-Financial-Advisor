@@ -18,7 +18,7 @@ function News() {
       setLoading(true);
 
       const response = await axios.get(
-        "http://127.0.0.1:8000/financial-news"
+        "/financial-news"
       );
 
       setSummary(response.data.summary);

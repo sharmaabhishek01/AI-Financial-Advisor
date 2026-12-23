@@ -18,7 +18,7 @@ function Dashboard() {
   useEffect(() => {
     let cancelled = false;
     axios
-      .get("http://127.0.0.1:8000/market-overview")
+      .get("/market-overview")
       .then(({ data }) => {
         if (cancelled) return;
         setMarkets(data.markets);

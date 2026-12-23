@@ -1,46 +1,25 @@
-# Python
-backend/venv/
-backend/__pycache__/
-*.pyc
-
-# Node
-frontend/node_modules/
-
-# Environment files
+# Secrets (never commit these)
 .env
-.env.local
-
-# Old files kept for reference (contain old hardcoded passwords)
-_old/
-
-# Build folders
-frontend/dist/
-frontend/build/
-
-# VS Code
-.vscode/
-
-# OS files
-.DS_Store
-
-venv/
-node_modules/
-__pycache__/
+.env.*
+!.env.example
 
 # Python
 venv/
+.venv/
 __pycache__/
 *.pyc
-
 
 # Node
 node_modules/
 dist/
+dist-ssr/
+*.log
 
-# IDE
+# Local leftovers kept for reference
+_old/
+
+# Editors and OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db

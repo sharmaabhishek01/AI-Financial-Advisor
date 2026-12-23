@@ -82,16 +82,16 @@ function SketchIcon({ name, size = 22, title, className = "" }) {
 
       <defs>
         <filter id={id} x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.3" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" />
         </filter>
       </defs>
 
       <g filter={`url(#${id})`}>
-        <g strokeWidth="1.1" opacity="0.4" transform="translate(0.5 0.4)">
+        <g strokeWidth="1.4" opacity="0.55" transform="translate(0.9 0.7) rotate(0.8 12 12)">
           {lines}
         </g>
-        <g strokeWidth="1.8">{lines}</g>
+        <g strokeWidth="2">{lines}</g>
       </g>
     </svg>
   );
