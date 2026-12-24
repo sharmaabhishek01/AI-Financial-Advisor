@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { FaArrowUp, FaRegCopy, FaTrash } from "react-icons/fa";
+import { FaArrowUp, FaRegClock, FaRegCopy, FaTrash } from "react-icons/fa";
 import "./Chat.css";
 
 const SUGGESTIONS = [
@@ -20,6 +20,13 @@ const markdownComponents = {
     </div>
   ),
 };
+
+// 0.8 -> "0.8 s", 3.42 -> "3.4 s", 75 -> "1 min 15 s"
+function formatSeconds(seconds) {
+  if (seconds < 10) return `${seconds.toFixed(1)} s`;
+  if (seconds < 60) return `${Math.round(seconds)} s`;
+  return `${Math.floor(seconds / 60)} min ${Math.round(seconds % 60)} s`;
+}
 
 function loadMessages() {
   try {
@@ -60,8 +67,20 @@ function Chat() {
     setLoading(true);
 
     try {
+      const startedAt = performance.now();
       const { data } = await axios.post("/chat", { question: userQuestion, history });
-      setMessages((prev) => [...prev, { type: "ai", text: data.answer }]);
+      const roundTrip = (performance.now() - startedAt) / 1000;
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          type: "ai",
+          text: data.answer,
+          // Time the AI model took; live-price answers have no model, so show the total
+          seconds: data.model_seconds ?? data.total_seconds ?? roundTrip,
+          model: data.model ?? null,
+        },
+      ]);
     } catch (error) {
       const text = error.response?.status === 502
         ? error.response.data.detail
@@ -116,9 +135,18 @@ function Chat() {
                   <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
                     {msg.text}
                   </ReactMarkdown>
-                  <button type="button" className="msg-action" onClick={() => copy(msg.text, index)}>
-                    <FaRegCopy /> {copied === index ? "Copied" : "Copy"}
-                  </button>
+                  <div className="msg-footer">
+                    <button type="button" className="msg-action" onClick={() => copy(msg.text, index)}>
+                      <FaRegCopy /> {copied === index ? "Copied" : "Copy"}
+                    </button>
+
+                    {msg.seconds != null && (
+                      <span className="msg-meta" title="Time taken to produce this answer">
+                        <FaRegClock /> Response time: {formatSeconds(msg.seconds)}
+                        {msg.model ? ` · ${msg.model}` : " · live market data"}
+                      </span>
+                    )}
+                  </div>
                 </>
               ) : (
                 <>
