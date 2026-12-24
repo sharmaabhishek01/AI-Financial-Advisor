@@ -1,4 +1,5 @@
-from functools import lru_cache
+import time
+from threading import Lock
 
 from app.config import EMBEDDING_MODEL, VECTORSTORE_DIR, get_llm
 
@@ -29,18 +30,39 @@ User question:
 """
 
 
-@lru_cache
-def _get_db():
-    """Load the PDF search index once. Returns None if it has not been built."""
-    try:
-        from langchain_community.vectorstores import FAISS
-        from langchain_huggingface import HuggingFaceEmbeddings
+_db = None
+_db_lock = Lock()
 
-        embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
-        return FAISS.load_local(str(VECTORSTORE_DIR), embeddings, allow_dangerous_deserialization=True)
-    except Exception as e:
-        print("Knowledge base not available:", e)
-        return None
+
+def _get_db():
+    """Load the PDF search index once and keep it in memory.
+
+    Loading imports PyTorch and the embedding model, which takes several seconds
+    (and a download the very first time). A failed load is retried on the next call.
+    """
+    global _db
+    if _db is not None:
+        return _db
+
+    with _db_lock:
+        if _db is not None:
+            return _db
+        try:
+            started = time.perf_counter()
+            from langchain_community.vectorstores import FAISS
+            from langchain_huggingface import HuggingFaceEmbeddings
+
+            embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+            _db = FAISS.load_local(str(VECTORSTORE_DIR), embeddings, allow_dangerous_deserialization=True)
+            print(f"[chat] knowledge base loaded in {time.perf_counter() - started:.1f}s")
+        except Exception as e:
+            print("Knowledge base not available:", e)
+        return _db
+
+
+def warm_up():
+    """Called when the server starts, so the first question is not slow."""
+    _get_db()
 
 
 def _find_context(question: str) -> str:
@@ -64,10 +86,22 @@ def _format_history(history: list[dict]) -> str:
     return "\n".join(lines) or "(this is the first message)"
 
 
-def ask_financial_advisor(question: str, history: list[dict] | None = None) -> str:
+def ask_financial_advisor(question: str, history: list[dict] | None = None) -> tuple[str, float]:
+    """Returns the answer and how many seconds the AI model took to write it."""
+    started = time.perf_counter()
+    context = _find_context(question)
+    searched = time.perf_counter()
+
     prompt = PROMPT.format(
-        context=_find_context(question),
+        context=context,
         history=_format_history(history or []),
         question=question.strip(),
     )
-    return get_llm().invoke(prompt).content
+    answer = get_llm().invoke(prompt).content
+    finished = time.perf_counter()
+
+    print(
+        f"[chat] PDF search {searched - started:.2f}s | AI model {finished - searched:.2f}s "
+        f"| total {finished - started:.2f}s | answer {len(answer)} characters"
+    )
+    return answer, finished - searched

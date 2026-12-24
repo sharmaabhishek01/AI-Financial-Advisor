@@ -1,5 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException
+import time
 
+from fastapi import APIRouter, Depends, HTTPException, Response
+
+from app.config import GROQ_MODEL
 from app.schemas import ChatRequest, PortfolioRequest
 from app.security import require_user
 from app.services.market_service import get_market_overview
@@ -16,21 +19,35 @@ AI_ERROR = "The AI service is unavailable right now. Please try again in a momen
 
 
 @router.post("/chat")
-def chat(data: ChatRequest):
+def chat(data: ChatRequest, response: Response):
+    started = time.perf_counter()
     question = data.question.strip()
     if not question:
         raise HTTPException(422, "Please enter a question.")
 
     answer = answer_price_question(question)
     if answer:
-        return {"answer": answer}
+        total = time.perf_counter() - started
+        print(f"[chat] live price answer in {total:.2f}s")
+        response.headers["Server-Timing"] = f"total;dur={total * 1000:.0f}"
+        return {"answer": answer, "model": None, "model_seconds": None, "total_seconds": round(total, 2)}
 
     try:
         history = [m.model_dump() for m in data.history]
-        return {"answer": ask_financial_advisor(question, history)}
+        answer, model_seconds = ask_financial_advisor(question, history)
     except Exception as e:
         print("Chat error:", e)
         raise HTTPException(502, AI_ERROR)
+
+    # Also visible in the browser: DevTools > Network > chat > Timing
+    total = time.perf_counter() - started
+    response.headers["Server-Timing"] = f"total;dur={total * 1000:.0f}"
+    return {
+        "answer": answer,
+        "model": GROQ_MODEL,
+        "model_seconds": round(model_seconds, 2),
+        "total_seconds": round(total, 2),
+    }
 
 
 def _stock_or_404(symbol: str) -> dict:

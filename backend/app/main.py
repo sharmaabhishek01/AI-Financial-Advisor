@@ -1,28 +1,32 @@
-
-"""Run from the backend folder: uvicorn app.main:app --reload"""
+"""Run from the backend folder:  uvicorn app.main:app --reload"""
+import threading
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS
-from app.database import Base, engine
-from app.models import User
 from app.routers import advisor, auth
+from app.services.rag_service import warm_up
 
-app = FastAPI(title="Stoxup API", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Load the chat search model in the background so the first question is not slow.
+    # The server starts right away; only chat waits if it asks before this finishes.
+    threading.Thread(target=warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Stoxup API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Server-Timing"],
 )
-
-# Create missing database tables on application startup.
-@app.on_event("startup")
-def create_database_tables():
-    Base.metadata.create_all(bind=engine)
-
 
 app.include_router(auth.router)
 app.include_router(advisor.router)

@@ -28,6 +28,7 @@ def require(name: str) -> str:
 DATABASE_URL = require("DATABASE_URL").replace("postgres://", "postgresql://", 1)
 SECRET_KEY = require("SECRET_KEY")
 NEWS_API_KEY = os.getenv("NEWS_API_KEY")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
 
 
@@ -35,4 +36,4 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5
 def get_llm():
     from langchain_groq import ChatGroq
 
-    return ChatGroq(groq_api_key=require("GROQ_API_KEY"), model_name="openai/gpt-oss-20b")
+    return ChatGroq(groq_api_key=require("GROQ_API_KEY"), model_name=GROQ_MODEL)
