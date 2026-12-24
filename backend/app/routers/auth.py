@@ -1,3 +1,5 @@
+import time
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
@@ -12,12 +14,19 @@ router = APIRouter(tags=["auth"])
 
 @router.post("/register", status_code=201)
 def register(data: RegisterRequest, db: Session = Depends(get_db)):
+    t0 = time.perf_counter()
     existing = db.query(User).filter(or_(User.username == data.username, User.email == data.email)).first()
+    t1 = time.perf_counter()
+    print(f"[register] database connect + lookup {t1 - t0:.2f}s")
     if existing:
         raise HTTPException(409, "That username or email is already registered.")
 
-    db.add(User(username=data.username, email=data.email, password=hash_password(data.password)))
+    hashed = hash_password(data.password)
+    t2 = time.perf_counter()
+    db.add(User(username=data.username, email=data.email, password=hashed))
     db.commit()
+    t3 = time.perf_counter()
+    print(f"[register] password hash {t2 - t1:.2f}s | save {t3 - t2:.2f}s")
     return {"message": "Account created. You can log in now."}
 
 
