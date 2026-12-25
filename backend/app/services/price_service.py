@@ -26,7 +26,8 @@ def answer_price_question(question: str) -> str | None:
     try:
         stock = yf.Ticker(ticker)
         price = float(stock.history(period="5d")["Close"].dropna().iloc[-1])
-        info = stock.info
+        # Comes with the history request, so no slow extra stock.info call
+        info = stock.history_metadata or {}
     except Exception as e:
         print("Stock price error:", e)
         return f"I couldn't get market data for **{name}** right now. Please try again."

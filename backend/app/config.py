@@ -36,4 +36,12 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5
 def get_llm():
     from langchain_groq import ChatGroq
 
-    return ChatGroq(groq_api_key=require("GROQ_API_KEY"), model_name=GROQ_MODEL)
+    # "low" reasoning makes the gpt-oss models answer noticeably sooner
+    options = {"reasoning_effort": "low"} if "gpt-oss" in GROQ_MODEL else {}
+    return ChatGroq(
+        groq_api_key=require("GROQ_API_KEY"),
+        model_name=GROQ_MODEL,
+        timeout=30,
+        max_retries=1,
+        **options,
+    )
